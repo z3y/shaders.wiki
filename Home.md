@@ -20,6 +20,8 @@
 
 - [Bakery SH and RNM](https://geom.io/bakery/wiki/index.php?title=Manual#RNM) - After baking is done a script will automatically change it on all materials in the scene using this shader. Requiers [Udon Bakery Adapter](https://github.com/z3y/UdonBakeryAdapter) to work in VRChat.
 
+- Non-Linear Lightprobe SH - Recommended when using Bakery L1 mode. Fixes ringing caused by light probes.
+
 
 
 ### Advanced
