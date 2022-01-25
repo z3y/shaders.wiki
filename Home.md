@@ -1,0 +1,23 @@
+### Shader Features
+
+- Accurate PBR Shading - Uses a pre-calculated lookup texture for the environment BRFD. This gives much more accurate results for reflections and fixes the high amount of fresnel that the Standard shader has. 
+
+- [Packed Mask](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@7.1/manual/Mask-Map-and-Detail-Map.html) - Packed Texture that contains four grayscale textures: Metallic (Red), Occlusion (Green), Detail Mask (Blue), Smoothness (Alpha). Tools for packing textures: [Smart Texture](https://github.com/s-ilent/SmartTexture), [Texture Utility](https://github.com/Dreadrith/DreadScripts/tree/main/Texture%20Utility) or use the tool in the inspector
+
+- [Normal Map](https://docs.unity3d.com/Manual/StandardShaderMaterialParameterNormalMap.html)
+
+- [Detail Map](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@7.1/manual/Mask-Map-and-Detail-Map.html#detail-map) Similar to HDRP/Lit but uses one Abledo(RGB) + Smoothnes (A) texture instead of the desaturated albedo with blend mode overlay and one normal map texture
+
+- [Geometric Specular AA](https://google.github.io/filament/Materials.html#materialdefinitions/materialblock/anti-aliasing:specularantialiasing) - Remove specular shimmering on hard edges
+
+- Specular Occlusion - Removes fresnel from reflections on dark parts of the lightmap
+
+- Bicubic Lightmap - Enabled by default in the config. Bicubic sampling for a smoothner lightmap
+
+- Baked Specular - Enables specular highlights if used with Directional, SH or RNM lightmap mode, or get specular from light probes if the object is not static
+
+- Antialiased Cutout - Used in cutout mode, instead of the default cutout mode that standard uses. Requires Multisample anti-aliasing. For MSAA to work in unity scene view you need a post processing layer script. Makes edges of a cutout material smoother
+
+- [Bakery SH and RNM](https://geom.io/bakery/wiki/index.php?title=Manual#RNM) - After baking is done a script will automatically change it on all materials in the scene using this shader. Requiers [Udon Bakery Adapter](https://github.com/z3y/UdonBakeryAdapter) to work in VRChat.
+
+
