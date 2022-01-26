@@ -10,6 +10,8 @@
 
 - [Geometric Specular AA](https://google.github.io/filament/Materials.html#materialdefinitions/materialblock/anti-aliasing:specularantialiasing) - Remove specular shimmering on hard edges
 
+- [Reflectance](https://google.github.io/filament/Materials.html#materialmodels/litmodel/reflectance)
+
 - Specular Occlusion - Removes fresnel from reflections on dark parts of the lightmap
 
 - Bicubic Lightmap - Enabled by default in the config. Bicubic sampling for a smoothner lightmap
