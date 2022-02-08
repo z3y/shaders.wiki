@@ -24,7 +24,7 @@
 
 - Non-Linear Lightprobe SH - Recommended when using Bakery L1 mode. Fixes ringing caused by light probes.
 
-- Experimental support for Quest/Android - Shader has all the expensive features disabled on android, most of the calculations done in fp16 and it shouldn't cause any preformance issues. I don't own a Quest but it's been tested on a phone with a much weaker GPU than a Quest has. VRChat hovewer still gives a warning and I cant guarantee if it will break in the future
+- Experimental support for Quest/Android - Shader has all the expensive features disabled on android, most of the calculations done in fp16 and it shouldn't cause any preformance issues. VRChat hovewer still gives a warning and I cant guarantee if it will break in the future. While Quest can handle it, shaders that come with the SDK are much faster and if you care about battery life I would recommend them over anything.
 
 
 ## Advanced
