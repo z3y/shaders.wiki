@@ -29,7 +29,7 @@
 
 ## Advanced
 
-- Instanced properties: Properties that can be changed with material blocks or animations without creating more draw calls: `_EmissionColor`, `_Color`, `_MainTex_ST` and `_TextureIndex` for Tex2DArrays. Only works with GPU Instancing
+- Instanced properties: Properties that can be changed with material property blocks or animations without creating more draw calls: `_EmissionColor`, `_Color`, `_MainTex_ST` and `_TextureIndex` for Tex2DArrays. Only works with GPU Instancing
 
 ### Tex2DArray Workflow
 
