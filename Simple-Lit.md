@@ -1,4 +1,4 @@
-### Shader Features
+## Shader Features
 
 - Accurate PBR Shading - Uses a pre-calculated lookup texture for the environment BRFD. This gives much more accurate results for reflections and fixes the high amount of fresnel that the Standard shader has. 
 
@@ -27,8 +27,15 @@
 - Experimental support for Quest/Android - Shader has all the expensive features disabled on android, most of the calculations done in fp16 and it shouldn't cause any preformance issues. I don't own a Quest but it's been tested on a phone with a much weaker GPU than a Quest has. VRChat hovewer still gives a warning and I cant guarantee if it will break in the future
 
 
-### Advanced
+## Advanced
 
 - Instanced properties: Properties that can be changed with material blocks or animations without creating more draw calls: `_EmissionColor`, `_Color`, `_MainTex_ST` and `_TextureIndex` for Tex2DArrays. Only works with GPU Instancing
 
-- Tex2DArray Workflow - Uses UV0 Z coordinate for the array index. Meshes do not need to be generated with new uv data. If meshes are static unity will combine them before build and it keeps the modified UV data. Array instancing using instanced float named _TextureIndex, make sure to also enable GPU instancing. U# adapter for instanced arrays [PropertyBlockAdapter](https://github.com/z3y/PropertyBlockAdapter). For instanced arrays drop the prefab in the scene and on build it will take all values from the C# scripts and handle them on start with one udon behaviour. If building for multiple platforms be sure to compress 2D arrays again for the target platform. Unity does not handle this automatically and it can lead to huge performance issues. Recommended tool that handles this properly and automatically [UnityTexture2DArrayImportPipeline](https://github.com/pschraut/UnityTexture2DArrayImportPipeline). This workflow isnt very standardized, hard to explain and might change since its maninly there because I use it. It's meant to solve the problem of having different textures on non-static objects in one draw call and to be used as an alternative to atlasing while still being able to tile textures. This can also be achieved by packing them all in an texture atlas and using the instanced ST property in this shader.
+### Tex2DArray Workflow
+
+- Creating Texture Arrays: If building for multiple platforms make sure to compress 2D arrays again for the target platform. Unity does not handle this automatically and it can lead to huge performance issues. Recommended tool that handles this properly and automatically [UnityTexture2DArrayImportPipeline](https://github.com/pschraut/UnityTexture2DArrayImportPipeline). Textures in the array have to be same size.
+
+- Texture Array: Alternative to texture atlasing while still being able to tile each texture. TextureArraySelector script only modifies UV0 Z coordinate and sets it as the array index. This doesnt work on built in unity meshes (cube, sphere etc). When static meshes get combined uvs get saved.
+
+- Texture Array Instanced: Useful when rendering same non-static meshes with different textures in one batch. InstancedArrayIndex Script changes the `_TextureIndex` float with a material property block per renderer. For this to work in VRChat use [PropertyBlockAdapter](https://github.com/z3y/PropertyBlockAdapter)
+
