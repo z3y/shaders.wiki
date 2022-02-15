@@ -1,4 +1,3 @@
-# Texture Packing
 Texture packing is useful for making a shader faster and have less variants when multiple textures can be combined into one. 
 
 ### Mask Map
