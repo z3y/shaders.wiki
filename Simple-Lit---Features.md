@@ -29,7 +29,7 @@
 
 ## Advanced
 
-- Instanced properties: Properties that can be changed with material property blocks or animations without creating more draw calls: `_EmissionColor`, `_Color`, `_MainTex_ST` and `_TextureIndex` for Tex2DArrays. Only works with GPU Instancing
+- Instanced properties: Properties that can be changed with the script `z3y/Instanced Properties` per renderer, without creating more draw calls: `_EmissionColor`, `_Color`, `_MainTex_ST` and `_TextureIndex` for Tex2DArrays. Requiers [PropertyBlockAdapter](https://github.com/z3y/PropertyBlockAdapter). Only works with GPU Instancing (Same Mesh).
 
 ### Tex2DArray Workflow
 
@@ -37,5 +37,5 @@
 
 - Texture Array: Alternative to texture atlasing while still being able to tile each texture. TextureArraySelector script only modifies UV0 Z coordinate and sets it as the array index. This doesnt work on built in unity meshes (cube, sphere etc). When static meshes get combined uvs get saved.
 
-- Texture Array Instanced: Useful when rendering same non-static meshes with different textures in one batch. InstancedArrayIndex Script changes the `_TextureIndex` float with a material property block per renderer. For this to work in VRChat use [PropertyBlockAdapter](https://github.com/z3y/PropertyBlockAdapter)
+- Texture Array Instanced: Useful when rendering GPU Instanced meshes with different textures in one batch. Use `z3y/Instanced Properties` component to  change the `_TextureIndex` float with a material property block per renderer. For this to work in VRChat use [PropertyBlockAdapter](https://github.com/z3y/PropertyBlockAdapter)
 
